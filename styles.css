@@ -295,6 +295,7 @@ h4 { margin: 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; }
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s6) var(--s3);
   align-items: start;
 }
+.project-featured + .project-featured { margin-top: clamp(64px, 9vw, 128px); }
 .featured-image { grid-column: 1 / span 5; aspect-ratio: 900 / 1161; }
 .project-copy { grid-column: 7 / -1; padding-top: var(--s1); }
 .project-kicker { display: none; }
@@ -660,15 +661,18 @@ body { background: transparent; transition: color 1.2s ease; }
 .portfolio-track-heading h3 { max-width: 16ch; margin: 0; color: var(--inchiostro); font-size: clamp(2.3rem, 6vw, 5.2rem); line-height: 0.98; letter-spacing: -0.065em; }
 .portfolio-track-analytical .portfolio-track-heading { margin-bottom: clamp(28px, 5vw, 56px); }
 .analysis-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); align-items: stretch; }
+.analysis-projects .project-featured + .project-featured { margin-top: 0; }
 .analysis-projects .analysis-card {
   min-width: 0; position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr);
   align-content: start; gap: 0; padding: clamp(14px, 2.3vw, 28px); border: 1px solid color-mix(in srgb, var(--filo) 82%, transparent);
   border-radius: 18px; background: color-mix(in srgb, var(--carta) 82%, transparent); box-shadow: 0 24px 70px rgb(12 12 16 / 10%);
   backdrop-filter: blur(12px); transform-style: preserve-3d; will-change: transform;
 }
-.analysis-card .project-image { width: 100%; aspect-ratio: 16 / 10; margin: 0 0 clamp(20px, 3vw, 32px); padding: 0; overflow: hidden; border-radius: 10px; background: var(--lastra); }
+.analysis-card .project-image { grid-column: 1; width: 100%; aspect-ratio: 16 / 10; margin: 0 0 clamp(20px, 3vw, 32px); padding: 0; overflow: hidden; border-radius: 10px; background: var(--lastra); }
 .analysis-card .project-image img { width: 100%; height: 100%; object-fit: cover; }
-.analysis-card .project-copy { padding: 0; }
+.analysis-card .project-image.case-study-cover { height: auto; aspect-ratio: 16 / 9; background: #171719; }
+.analysis-card .case-study-cover img { object-fit: contain; }
+.analysis-card .project-copy { grid-column: 1; padding: 0; }
 .analysis-card h3 { max-width: 20ch; color: var(--inchiostro); font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.06; }
 .analysis-card .project-copy > p:not(.project-meta) { margin-block: var(--s2); color: var(--grigio); }
 .analysis-card .text-link { margin-top: var(--s2); }

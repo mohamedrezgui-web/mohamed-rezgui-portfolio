@@ -39,15 +39,15 @@
   function buildTimeline() {
     if (!section) return [];
 
-    const featured = section.querySelector(".project-featured");
+    const featuredCards = [...section.querySelectorAll(".project-featured")];
     const grid = section.querySelector(".project-grid");
-    if (!featured || !grid) return [];
+    if (!featuredCards.length || !grid) return [];
 
-    const cards = [featured, ...grid.querySelectorAll(":scope > article")];
+    const cards = [...featuredCards, ...grid.querySelectorAll(":scope > article")];
     const findByImage = (path) => cards.find((card) =>
       [...card.querySelectorAll("img")].some((image) => image.getAttribute("src") === path)
     );
-    const caseStudy = featured.querySelector('a[href="ca-del-bosco.html"]')?.closest("article")
+    const caseStudy = featuredCards.find((card) => card.querySelector('a[href="ca-del-bosco.html"]'))
       || grid.querySelector('article a[href="ca-del-bosco.html"]')?.closest("article");
     const entries = epochs.map((epoch) => ({ ...epoch, card: findByImage(epoch.image) })).filter((epoch) => epoch.card);
 
@@ -66,11 +66,11 @@
     const analysisProjects = document.createElement("div");
     analysisProjects.className = "analysis-projects";
     analysisProjects.setAttribute("aria-label", "Progetti analitici");
-    if (caseStudy) {
-      prepareCard(caseStudy);
-      caseStudy.classList.add("analysis-card");
-      caseStudy.setAttribute("data-tilt-card", "");
-      analysisProjects.append(caseStudy);
+    for (const card of featuredCards) {
+      prepareCard(card);
+      card.classList.add("analysis-card");
+      card.setAttribute("data-tilt-card", "");
+      analysisProjects.append(card);
     }
 
     for (const [index, epoch] of entries.entries()) {
@@ -100,7 +100,9 @@
     const heading = section.querySelector(".projects-heading");
     heading?.after(analyticalTrack, graphicTrack);
     grid.remove();
-    if (featured.parentElement === section) featured.remove();
+    for (const card of featuredCards) {
+      if (card.parentElement === section) card.remove();
+    }
     return [...timeline.querySelectorAll(".epoch-item")];
   }
 
