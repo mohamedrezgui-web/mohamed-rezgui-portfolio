@@ -442,6 +442,7 @@ h4 { margin: 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; }
 }
 .passion-list li { padding: 20px 0 24px; border-bottom: 1px solid var(--filo); }
 .passion-list h2 { font-size: clamp(26px, 2.8vw, 36px); line-height: 1.05; }
+.passion-list p { max-width: 38em; margin: var(--s2) 0 0; color: var(--grigio); font-size: 16px; line-height: 1.55; }
 .passion-next {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--s3);
   margin-top: clamp(56px, 8vw, 96px); padding-block: var(--s3); border-top: 2px solid var(--inchiostro);
