@@ -321,7 +321,7 @@ h4 { margin: 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; }
 .project-grid h3 { font-size: clamp(30px, 3.4vw, 44px); }
 .project-grid article > p:not(.project-meta) { max-width: 34em; margin: var(--s2) 0 0; }
 
-.podcast-listen { display: inline-flex; margin-top: var(--s3); }
+.podcast-listen { gap: var(--s2); margin-top: var(--s3); }
 
 /* ---------- Contatti ---------- */
 .contact-section { background: var(--blu); color: #fff; }
