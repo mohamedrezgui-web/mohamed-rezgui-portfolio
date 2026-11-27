@@ -47,7 +47,8 @@
     const findByImage = (path) => cards.find((card) =>
       [...card.querySelectorAll("img")].some((image) => image.getAttribute("src") === path)
     );
-    const caseStudy = grid.querySelector('article a[href="ca-del-bosco.html"]')?.closest("article");
+    const caseStudy = featured.querySelector('a[href="ca-del-bosco.html"]')?.closest("article")
+      || grid.querySelector('article a[href="ca-del-bosco.html"]')?.closest("article");
     const entries = epochs.map((epoch) => ({ ...epoch, card: findByImage(epoch.image) })).filter((epoch) => epoch.card);
 
     const timeline = document.createElement("ol");
@@ -97,7 +98,7 @@
     analyticalTrack.append(analysisProjects);
 
     const heading = section.querySelector(".projects-heading");
-    heading?.after(graphicTrack, analyticalTrack);
+    heading?.after(analyticalTrack, graphicTrack);
     grid.remove();
     if (featured.parentElement === section) featured.remove();
     return [...timeline.querySelectorAll(".epoch-item")];
