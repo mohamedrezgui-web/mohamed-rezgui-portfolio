@@ -86,8 +86,8 @@
       if (event.target === projectLightbox) projectLightbox.close();
     });
     projectLightbox.addEventListener("close", () => {
-      lightboxImage.removeAttribute("src");
-      lightboxImage.alt = "";
+      lightboxImage.src = "assets/africa.jpeg";
+      lightboxImage.alt = "Anteprima del progetto selezionato";
       lightboxCaption.textContent = "";
     });
   }
